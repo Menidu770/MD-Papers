@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD Papers – Your Complete Past Paper Hub</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- ============ NAVIGATION BAR ============ -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon">📘</span>
+                <span class="logo-text">MD <strong>Papers</strong></span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#papers" class="nav-link">Past Papers</a>
+                <a href="#upload" class="nav-link">Upload Paper</a>
+                <a href="#countdown" class="nav-link">Exam Countdown</a>
+                <a href="#subjects" class="nav-link">Subjects</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="searchToggle" aria-label="Search">🔍</button>
+                <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search bar (slides down) -->
+        <div class="search-bar" id="searchBar">
+            <input type="text" id="globalSearch" placeholder="Search past papers…" />
+            <button class="icon-btn" id="closeSearch">✕</button>
+        </div>
+    </header>
+
+    <!-- ============ HOME / HERO SECTION ============ -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <span class="hero-badge">🎓 Trusted by thousands of students</span>
+            <h1 class="hero-title">MD Papers – Your Complete <span class="gradient-text">Past Paper Hub</span></h1>
+            <p class="hero-subtitle">Find, upload and practice past papers easily. All subjects, all grades, all in one place.</p>
+            <div class="hero-buttons">
+                <a href="#papers" class="btn btn-primary">📚 Browse Past Papers</a>
+                <a href="#upload" class="btn btn-secondary">⬆️ Upload a Paper</a>
+                <a href="#countdown" class="btn btn-outline">⏰ Exam Countdown</a>
+            </div>
+        </div>
+
+        <!-- Animated Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" data-target="1250">0</div>
+                <div class="stat-label">Total Papers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="24">0</div>
+                <div class="stat-label">Subjects</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="12">0</div>
+                <div class="stat-label">Years Covered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="6">0</div>
+                <div class="stat-label">Upcoming Exams</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SUBJECTS SECTION ============ -->
+    <section id="subjects" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Explore by <span class="gradient-text">Subject</span></h2>
+                <p class="section-subtitle">Pick a subject to view all related past papers</p>
+            </div>
+
+            <div class="subjects-grid" id="subjectsGrid">
+                <!-- Subject cards injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PAST PAPERS SECTION ============ -->
+    <section id="papers" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Past Paper <span class="gradient-text">Library</span></h2>
+                <p class="section-subtitle">Search, filter and download past papers instantly</p>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="filters-wrapper">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="paperSearch" placeholder="Search past papers…" />
+                </div>
+
+                <div class="filters-grid">
+                    <select id="filterGrade" class="filter-select">
+                        <option value="">All Grades</option>
+                        <option value="6">Grade 6</option>
+                        <option value="7">Grade 7</option>
+                        <option value="8">Grade 8</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                        <option value="11">Grade 11</option>
+                        <option value="12">A/L Year 1</option>
+                        <option value="13">A/L Year 2</option>
+                    </select>
+
+                    <select id="filterSubject" class="filter-select">
+                        <option value="">All Subjects</option>
+                    </select>
+
+                    <select id="filterYear" class="filter-select">
+                        <option value="">All Years</option>
+                    </select>
+
+                    <select id="filterMedium" class="filter-select">
+                        <option value="">All Mediums</option>
+                        <option value="Sinhala">Sinhala</option>
+                        <option value="English">English</option>
+                        <option value="Tamil">Tamil</option>
+                    </select>
+
+                    <select id="filterType" class="filter-select">
+                        <option value="">All Exam Types</option>
+                        <option value="Term Test">Term Test</option>
+                        <option value="O/L">O/L</option>
+                        <option value="A/L">A/L</option>
+                        <option value="Mock">Mock</option>
+                        <option value="Scholarship">Scholarship</option>
+                    </select>
+
+                    <select id="sortBy" class="filter-select">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="yearDesc">Year (High → Low)</option>
+                        <option value="yearAsc">Year (Low → High)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Papers Grid -->
+            <div class="papers-grid" id="papersGrid">
+                <!-- Paper cards injected by JS -->
+            </div>
+
+            <!-- Empty Result Message -->
+            <div class="empty-message" id="emptyMessage" style="display:none;">
+                <div class="empty-icon">📭</div>
+                <h3>No papers found</h3>
+                <p>Try adjusting your search or filters.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FEATURED / RECENT PAPERS ============ -->
+    <section id="featured" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Recent <span class="gradient-text">Uploads</span></h2>
+                <p class="section-subtitle">Latest papers added by the community</p>
+            </div>
+            <div class="papers-grid" id="featuredGrid">
+                <!-- Featured cards injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ UPLOAD PAPER SECTION ============ -->
+    <section id="upload" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Upload a <span class="gradient-text">Past Paper</span></h2>
+                <p class="section-subtitle">Help others by sharing past papers you have</p>
+            </div>
+
+            <form class="upload-form" id="uploadForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="paperTitle">Paper Title *</label>
+                        <input type="text" id="paperTitle" placeholder="e.g. 2025 Grade 11 Science Term Test" />
+                        <span class="error-msg" id="errTitle"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="paperSubject">Subject *</label>
+                        <select id="paperSubject">
+                            <option value="">Select subject</option>
+                        </select>
+                        <span class="error-msg" id="errSubject"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="paperGrade">Grade *</label>
+                        <select id="paperGrade">
+                            <option value="">Select grade</option>
+                            <option value="6">Grade 6</option>
+                            <option value="7">Grade 7</option>
+                            <option value="8">Grade 8</option>
+                            <option value="9">Grade 9</option>
+                            <option value="10">Grade 10</option>
+                            <option value="11">Grade 11</option>
+                            <option value="12">A/L Year 1</option>
+                            <option value="13">A/L Year 2</option>
+                        </select>
+                        <span class="error-msg" id="errGrade"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="paperYear">Year *</label>
+                        <input type="number" id="paperYear" min="2010" max="2030" placeholder="e.g. 2025" />
+                        <span class="error-msg" id="errYear"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="paperMedium">Medium *</label>
+                        <select id="paperMedium">
+                            <option value="">Select medium</option>
+                            <option value="Sinhala">Sinhala</option>
+                            <option value="English">English</option>
+                            <option value="Tamil">Tamil</option>
+                        </select>
+                        <span class="error-msg" id="errMedium"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="paperExamType">Exam Type *</label>
+                        <select id="paperExamType">
+                            <option value="">Select exam type</option>
+                            <option value="Term Test">Term Test</option>
+                            <option value="O/L">O/L</option>
+                            <option value="A/L">A/L</option>
+                            <option value="Mock">Mock</option>
+                            <option value="Scholarship">Scholarship</option>
+                        </select>
+                        <span class="error-msg" id="errExamType"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="paperDescription">Description</label>
+                    <textarea id="paperDescription" rows="3" placeholder="Briefly describe this paper…"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="paperFile">Upload PDF File *</label>
+                    <div class="file-upload" id="fileUploadArea">
+                        <input type="file" id="paperFile" accept="application/pdf" hidden />
+                        <div class="file-upload-content">
+                            <span class="file-upload-icon">📄</span>
+                            <p id="fileUploadText">Click to select a PDF file</p>
+                            <small>PDF files only • Max 10MB</small>
+                        </div>
+                    </div>
+                    <span class="error-msg" id="errFile"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">⬆️ Upload Paper</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============ EXAM COUNTDOWN SECTION ============ -->
+    <section id="countdown" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Exam <span class="gradient-text">Countdown</span></h2>
+                <p class="section-subtitle">Stay on track — never miss an exam date</p>
+            </div>
+
+            <!-- Add Exam Form -->
+            <form class="countdown-form" id="examForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="examName">Exam Name *</label>
+                        <input type="text" id="examName" placeholder="e.g. 2026 O/L Examination" />
+                    </div>
+                    <div class="form-group">
+                        <label for="examSubject">Subject *</label>
+                        <input type="text" id="examSubject" placeholder="e.g. Mathematics" />
+                    </div>
+                    <div class="form-group">
+                        <label for="examDate">Exam Date & Time *</label>
+                        <input type="datetime-local" id="examDate" />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">➕ Add Exam</button>
+            </form>
+
+            <!-- Exam Cards -->
+            <div class="exams-grid" id="examsGrid">
+                <!-- Exam cards injected by JS -->
+            </div>
+
+            <div class="empty-message" id="examsEmpty" style="display:none;">
+                <div class="empty-icon">⏰</div>
+                <h3>No exams added yet</h3>
+                <p>Add your upcoming exams to start the countdown!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT SECTION ============ -->
+    <section id="about" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About <span class="gradient-text">MD Papers</span></h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><strong>MD Papers</strong> is a student-friendly platform built to make past papers accessible to everyone. Our mission is to help students <em>Learn • Practice • Succeed</em>.</p>
+                    <p>Whether you're preparing for term tests, O/L, A/L or scholarship exams, MD Papers gives you a single place to find, share, and organize past papers — along with a live exam countdown to keep you motivated.</p>
+                    <ul class="about-features">
+                        <li>✅ Free & easy access to past papers</li>
+                        <li>✅ Upload and share with the community</li>
+                        <li>✅ Smart search & filtering</li>
+                        <li>✅ Live exam countdown timer</li>
+                        <li>✅ Works on mobile, tablet and PC</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <div class="about-stat">📘 1,250+</div>
+                    <p>Papers available</p>
+                    <div class="about-stat">🎓 24</div>
+                    <p>Subjects covered</p>
+                    <div class="about-stat">⏰ Live</div>
+                    <p>Exam countdown</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h3>📘 MD Papers</h3>
+                <p class="footer-tagline">Learn • Practice • Succeed</p>
+                <p class="footer-desc">Your complete past paper hub. Find, upload and practice past papers easily.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#papers">Past Papers</a>
+                <a href="#upload">Upload</a>
+                <a href="#countdown">Exam Countdown</a>
+                <a href="#about">About</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Subjects</h4>
+                <a href="#papers">Mathematics</a>
+                <a href="#papers">Science</a>
+                <a href="#papers">English</a>
+                <a href="#papers">ICT</a>
+                <a href="#papers">History</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <a href="#">📧 Email</a>
+                <a href="#">📘 Facebook</a>
+                <a href="#">📷 Instagram</a>
+                <a href="#">🐦 Twitter</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MD Papers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============ PDF VIEWER MODAL ============ -->
+    <div class="modal-overlay" id="pdfModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Paper Viewer</h3>
+                <div class="modal-actions">
+                    <button class="icon-btn" id="modalDownload" title="Download">⬇️</button>
+                    <button class="icon-btn" id="modalFullscreen" title="Fullscreen">⛶</button>
+                    <button class="icon-btn" id="modalClose" title="Close">✕</button>
+                </div>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <div class="pdf-placeholder">
+                    <span class="pdf-icon">📄</span>
+                    <p>PDF preview not available in demo mode.</p>
+                    <p class="pdf-sub">Click the download button to access the file.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TOAST NOTIFICATIONS ============ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
